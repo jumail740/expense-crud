@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Edit expense</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <input type="text" name="title" value="{{ expense.title }}" id=""><br><br>
+        <input type="text" name="description" value="{{ expense.description }} "  id=""><br><br>
+        <input type="number" name="amount" value="{{ expense.amount }}" id=""><br><br>
+        <select name="category" id="">
+            <option value="{{ expense.category }}">{{ expense.category }}</option>
+            <option value="Food">Food</option>
+            <option value="Bills">Bills</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Dress">Dress</option>
+
+        </select>
+        <input type="date" name="date" value="{{ expense.date }}" id="">
+        <input type="submit" value="Update ">
+
+        
+    </form>
+</body>
+</html>

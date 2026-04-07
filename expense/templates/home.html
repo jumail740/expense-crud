@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div style=" display: flex;justify-content: space-evenly;">
+        <h1>   hello {{ user.username }}</h1>
+        <div style="padding-top: 50px;"> 
+        <a style="padding: 10px; text-decoration: none; border: 1px solid black;border-radius: 10px; background-color: red;color: white;" href="{% url 'logout' %}">logout</a>
+        </div>
+    </div>
+    <div style="display: flex;justify-content: center; ;">
+   <form action="" method="get">
+    <input style="width: 400px;height: 30px;border-radius: 20px;" type="search" name="q" placeholder =  "Search by title & category" id="">
+    <input style="padding: 10px;border-radius: 20px;" type="submit" value="search">
+    </form>
+</div>
+<div>
+    <form action="" method="get">
+         <input type="date" name="fil" id="">
+    <input style="padding: 10px;border-radius: 20px;" type="submit" value="filter">
+
+    </form>
+</div>
+<div>
+    <form action="" method="get">
+         <input type="month" name="month" id="">
+    <input style="padding: 10px;border-radius: 20px;" type="submit" value="filter">
+
+    </form>
+</div>
+
+
+
+<div style="display: flex;justify-content: center;">
+<a style="padding: 10px; text-decoration: none; border: 1px solid black;border-radius: 10px; background-color: rgb(255, 0, 234);color: white;" href="{%  url  'add' %}">Add expense</a>
+</div>
+  <div style="padding-top: 50px;display: flex; justify-content: center;;">
+   <table border="1" style="width: 800px;height: 100px">
+    <tr style="height: 50px;text-align: center;width: 180px;">
+        <th>Title</th>
+        <th>Description</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Actions</th>
+    </tr>
+        {% for e in expense %}
+
+    <tr style="height: 50px;text-align: center;width: 180px;">
+         <td>{{ e.title }}</td>
+         <td>{{ e.description }}</td>
+         <td>{{ e.amount }}</td>
+         <td>{{ e.category }}</td>
+         <td >{{ e.date }}</td>
+        
+
+       
+        <td >
+       <a style="padding: 10px; text-decoration: none; border: 1px solid black;border-radius: 10px; background-color: rgb(255, 0, 234);color: white;" href="{% url 'edit' e.id %}">Edit</a>
+        <a style=" padding: 10px;text-decoration: none; border: 1px solid black;border-radius: 10px; background-color: red;color: white;" href="{% url 'delete' e.id %}">Delete</a>
+        </td>
+
+         
+    </tr>
+        {% endfor %}
+
+   </table>
+   </div>
+</body>
+</html>
